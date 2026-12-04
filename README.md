@@ -23,18 +23,19 @@ A recruitment portal (applicant tracking system) the hiring team uses for every 
 
 ```mermaid
 flowchart LR
-  R[Recruiter web app] -->|ZIP / PDF / DOCX<br/>read in the browser| R
+  F[CVs: ZIP, PDF, Word<br/>opened in browser] --> R[Recruiter<br/>web app]
   R --> G[API Gateway]
-  G --> DB[Records Lambda<br/>jobs, candidates, notes]
+  G --> DB[Records<br/>Lambda]
   DB --> M[(MongoDB)]
-  G --> S[Scoring Lambda]
-  S --> O[OpenAI:<br/>name, scores, evidence]
-  G --> A[Assistant + interview AI<br/>shared LLM router]
-  G --> E[Email scheduler]
-  E --> D[(DynamoDB:<br/>queued emails, Gmail tokens)]
-  EB[EventBridge<br/>every 5 minutes] --> X[Dispatcher Lambda]
+  G --> S[Scoring<br/>Lambda]
+  S --> O[OpenAI<br/>scores + evidence]
+  G --> A[Assistant and<br/>interview AI]
+  A --> L[Shared<br/>LLM router]
+  G --> E[Email<br/>scheduler]
+  E --> D[(DynamoDB<br/>email queue)]
+  EB[EventBridge<br/>every 5 min] --> X[Dispatcher<br/>Lambda]
   D --> X
-  X --> GM[Gmail API<br/>sends as the recruiter]
+  X --> GM[Gmail API<br/>as recruiter]
 ```
 
 ## Decisions worth explaining
