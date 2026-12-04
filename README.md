@@ -23,12 +23,12 @@ A recruitment portal (applicant tracking system) the hiring team uses for every 
 
 ```mermaid
 flowchart LR
-  F[CVs: ZIP, PDF, Word<br/>opened in browser] --> R[Recruiter<br/>web app]
+  F[CV files<br/>read in browser] --> R[Recruiter<br/>web app]
   R --> G[API Gateway]
   G --> DB[Records<br/>Lambda]
   DB --> M[(MongoDB)]
   G --> S[Scoring<br/>Lambda]
-  S --> O[OpenAI<br/>scores + evidence]
+  S --> O[OpenAI<br/>CV scores]
   G --> A[Assistant and<br/>interview AI]
   A --> L[Shared<br/>LLM router]
   G --> E[Email<br/>scheduler]
